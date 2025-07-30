@@ -8,7 +8,6 @@ import edu.neu.csye7374.core.strategy.Operation;
 
 /**
  * Thermostat device implementation
- * Demonstrates State and Strategy patterns
  */
 public class Thermostat extends AbstractDevice {
     
