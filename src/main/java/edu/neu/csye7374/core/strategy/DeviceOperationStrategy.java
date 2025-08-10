@@ -27,4 +27,4 @@ public interface DeviceOperationStrategy {
      * @return Strategy description
      */
     String getStrategyDescription();
-} 
+}
