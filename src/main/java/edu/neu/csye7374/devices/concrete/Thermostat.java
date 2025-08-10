@@ -3,7 +3,7 @@ package edu.neu.csye7374.devices.concrete;
 import edu.neu.csye7374.core.device.AbstractDevice;
 import edu.neu.csye7374.core.factory.DeviceType;
 import edu.neu.csye7374.core.strategy.DeviceOperationStrategy;
-import edu.neu.csye7374.core.strategy.BasicOperationStrategy;
+import edu.neu.csye7374.core.strategy.ThermostatOperationStrategy;
 import edu.neu.csye7374.core.strategy.Operation;
 
 /**
@@ -21,14 +21,16 @@ public class Thermostat extends AbstractDevice {
         this.currentTemperature = 72.0;
         this.targetTemperature = 72.0;
         this.mode = ThermostatMode.HEAT;
-        this.operationStrategy = new BasicOperationStrategy();
+        this.operationStrategy = new ThermostatOperationStrategy();
     }
     
     // Thermostat-specific operations
     public void setTargetTemperature(double temperature) {
         if (temperature >= 50 && temperature <= 90) {
+            double oldTemp = this.targetTemperature;
             this.targetTemperature = temperature;
             System.out.println(name + " target temperature set to " + temperature + "°F");
+            notifyPropertyChange("targetTemperature", oldTemp, temperature);
         }
     }
     
@@ -46,8 +48,10 @@ public class Thermostat extends AbstractDevice {
     }
     
     public void setMode(ThermostatMode mode) {
+        ThermostatMode oldMode = this.mode;
         this.mode = mode;
         System.out.println(name + " mode set to " + mode);
+        notifyPropertyChange("mode", oldMode, mode);
     }
     
     public ThermostatMode getMode() {
