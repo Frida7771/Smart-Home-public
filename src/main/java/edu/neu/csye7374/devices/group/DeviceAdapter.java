@@ -8,7 +8,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Adapter class to make IDevice compatible with IDeviceComponent
+ * Adapter class to make IDevice compatible with IDeviceComponents
  * Enables individual devices to be used in composite structures
  */
 public class DeviceAdapter implements IDeviceComponent {
