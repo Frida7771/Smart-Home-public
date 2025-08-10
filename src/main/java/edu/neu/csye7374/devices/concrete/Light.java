@@ -3,8 +3,8 @@ package edu.neu.csye7374.devices.concrete;
 import edu.neu.csye7374.core.device.AbstractDevice;
 import edu.neu.csye7374.core.factory.DeviceType;
 import edu.neu.csye7374.core.strategy.DeviceOperationStrategy;
-import edu.neu.csye7374.core.strategy.BasicOperationStrategy;
 import edu.neu.csye7374.core.strategy.Operation;
+import edu.neu.csye7374.core.strategy.LightOperationStrategy;
 
 /**
  * Light device implementation
@@ -19,14 +19,16 @@ public class Light extends AbstractDevice {
         super(id, name, DeviceType.LIGHT);
         this.brightness = 100;
         this.color = LightColor.BRIGHT_WHITE;
-        this.operationStrategy = new BasicOperationStrategy();
+        this.operationStrategy = new LightOperationStrategy();
     }
     
     // Light-specific operations
     public void setBrightness(int brightness) {
         if (brightness >= 0 && brightness <= 100) {
+            int oldBrightness = this.brightness;
             this.brightness = brightness;
             System.out.println(name + " brightness set to " + brightness + "%");
+            notifyPropertyChange("brightness", oldBrightness, brightness);
         }
     }
     
@@ -35,8 +37,10 @@ public class Light extends AbstractDevice {
     }
     
     public void setColor(LightColor color) {
+        LightColor oldColor = this.color;
         this.color = color;
-        System.out.println(name + " color set to " + color);
+        System.out.println(name + " color set to " + color.toString().toLowerCase());
+        notifyPropertyChange("color", oldColor, color);
     }
     
     public LightColor getColor() {
