@@ -1,4 +1,3 @@
-
 package edu.neu.csye7374.core.registry;
 
 import edu.neu.csye7374.core.device.IDevice;
@@ -105,4 +104,4 @@ public class DeviceRegistry {
     public void clearAllDevices() {
         devices.clear();
     }
-} 
+}
