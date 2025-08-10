@@ -34,8 +34,8 @@ public interface DeviceState {
     String getStateName();
     
     /**
-     * Get the state description
-     * @return State description
+     * Get the state descriptions
+     * @return State descriptions
      */
     String getStateDescription();
 } 
