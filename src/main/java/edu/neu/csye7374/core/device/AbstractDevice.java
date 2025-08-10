@@ -65,20 +65,14 @@ public abstract class AbstractDevice implements IDevice {
     
     @Override
     public void turnOn() {
-        String oldState = this.state;
         currentState.turnOn(this);
-        this.isOn = true;
-        this.state = "ON";
-        notifyObservers(oldState, this.state);
+        // Note: State change notification is handled by setState() called from state classes
     }
     
     @Override
     public void turnOff() {
-        String oldState = this.state;
         currentState.turnOff(this);
-        this.isOn = false;
-        this.state = "OFF";
-        notifyObservers(oldState, this.state);
+        // Note: State change notification is handled by setState() called from state classes
     }
     
     @Override
@@ -119,6 +113,18 @@ public abstract class AbstractDevice implements IDevice {
     protected void notifyObservers(String oldState, String newState) {
         for (DeviceObserver observer : observers) {
             observer.onDeviceStateChanged(this, oldState, newState);
+        }
+    }
+
+    /**
+     * Notify observers of a property change
+     * @param propertyName The name of the property that changed
+     * @param oldValue The previous value
+     * @param newValue The new value
+     */
+    protected void notifyPropertyChange(String propertyName, Object oldValue, Object newValue) {
+        for (DeviceObserver observer : observers) {
+            observer.onDevicePropertyChanged(this, propertyName, oldValue, newValue);
         }
     }
     
