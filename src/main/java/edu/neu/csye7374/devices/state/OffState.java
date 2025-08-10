@@ -3,7 +3,7 @@ package edu.neu.csye7374.devices.state;
 import edu.neu.csye7374.core.device.IDevice;
 
 /**
- * Off state implementation for devices
+ * Off state implementation for device
  */
 public class OffState implements DeviceState {
     
