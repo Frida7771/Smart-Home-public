@@ -33,7 +33,7 @@ This project demonstrates the implementation of numerous design patterns:
 ### Clone the Repository
 
 ```bash
-git clone [https://github.com/CSYE7374-Design-Patterns-SummerFull2025/final-project-milestone-1-group-1](https://github.com/CSYE7374-Design-Patterns-SummerFull2025/final-project-milestone-1-group-1)
+git clone https://github.com/CSYE7374-Design-Patterns-SummerFull2025/final-project-milestone-1-group-1
 cd final-project-milestone-1-group-1
 ```
 
